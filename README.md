@@ -13,7 +13,8 @@ When the user mentions an hreflang audit, hreflang reciprocity or return-link ch
 - `SKILL.md` — the five phases (derive the switcher's URL-generation rule, enumerate the estate and set up the crawl, read the switcher, classify link emitters, validate the hreflang layer) with the rule each phase holds even before its reference is loaded, the multi-market analysis pointer, reporting, and the pre-flight checklist.
 - `references/switcher.md` — deriving the switcher's URL-generation rule from a sample where the candidate rules disagree, and selector discipline: semantic attributes, never presentation, validated against an independent count.
 - `references/crawl-setup-and-exports.md` — enumerating the estate, the per-market expected alternate, multi-host crawl configuration, paste-ready host lists, and classifying link emitters in crawl exports.
-- `references/hreflang-validation.md` — validating per market pair over parsed annotation sets, and testing a metric-inferred coverage surplus for redirects into the cluster before calling it a gap.
+- `references/hreflang-validation.md` — validating per market pair over parsed annotation sets, checking that each set is readable (one delivery channel, head order, raw vs rendered) and respected (per-market search evidence), and testing a metric-inferred coverage surplus for redirects into the cluster before calling it a gap.
+- `references/annotation-design.md` — what the annotation set should be: the version map, language and region values, the ccTLD rule, when to use x-default, which URLs carry or receive annotations, untranslated pages, scope, and how each set is delivered.
 - `references/multi-market-analysis.md` — content or traffic analysis across many market versions: presence claims, segment-scoped exports, the traffic-aggregation basis, content triage by function, cross-tool count validation, per-locale URL normalisation.
 - `LICENSE` — CC BY 4.0.
 

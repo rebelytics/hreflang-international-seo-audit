@@ -1,12 +1,12 @@
 ---
 name: hreflang-international-seo-audit
-description: "End-to-end audit of hreflang annotations and country/language switchers across multi-domain or multi-locale estates, and content or traffic analysis across many market or language versions. Load this skill when the user mentions an hreflang audit, hreflang reciprocity or return-link checks, country switcher or language switcher verification, checking whether a new market or domain was added to the switcher, pre-launch international SEO checks, cross-domain rel=alternate coverage, or multi-domain crawl setup for an international audit. Also trigger on \"is the new domain in the switcher\", switcher-vs-hreflang mismatches, localised slug verification across markets, or x-default questions in a multi-domain context."
+description: "End-to-end audit of hreflang annotations and country/language switchers across multi-domain or multi-locale estates, and content or traffic analysis across many market or language versions. Load this skill when the user mentions an hreflang audit, hreflang reciprocity or return-link checks, country switcher or language switcher verification, checking whether a new market or domain was added to the switcher, pre-launch international SEO checks, cross-domain rel=alternate coverage, or multi-domain crawl setup. Also trigger on \"is the new domain in the switcher\", switcher-vs-hreflang mismatches or localised slug verification across markets. Also load for hreflang implementation advice: which pages get hreflang, choosing x-default, untranslated pages, canonical plus hreflang, en-GB vs en values, the delivery channel, geo redirects, and whether Google respects the set."
 license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/hreflang-international-seo-audit
-  version: "1.0.0"
-  core_max_lines: "167"
+  version: "1.1.0"
+  core_max_lines: "182"
 ---
 
 # Hreflang & International Switcher Audit
@@ -68,10 +68,10 @@ only in the file.
 | Phase | Reference — load when | Binding rule |
 |---|---|---|
 | 1 — Derive the switcher's URL-generation rule | `references/switcher.md` — before working out how the switcher builds its URLs or designing any test of that rule | Derive the rule from a sample page where the candidate rules disagree, and name it; for a rule that consults server-side state, test the switcher's actual output, never a constructed URL list. |
-| 2 — Enumerate the estate and set up the crawl | `references/crawl-setup-and-exports.md` — before enumerating the estate, configuring a multi-host crawl, or handing over a host list | Write the per-market expected alternate before crawling; state which tool field any paste-ready host list is formatted for. |
+| 2 — Enumerate the estate and set up the crawl | `references/crawl-setup-and-exports.md` — before enumerating the estate, configuring a multi-host crawl, or handing over a host list | Write the per-market expected alternate before crawling, and the expected hreflang set per `references/annotation-design.md` (load it first); state which tool field any paste-ready host list is formatted for. |
 | 3 — Read the switcher: selector discipline | `references/switcher.md` — before writing a switcher selector or reporting an entry as present or missing | Key selectors on semantic attributes, never presentation, and validate every selector against an independent count. |
 | 4 — Classify link emitters in crawl exports | `references/crawl-setup-and-exports.md` — before filtering or classifying a link export | Separate emitters by link position and path, and check any column's distribution on a known-positive population before filtering on it. |
-| 5 — Validate the hreflang layer | `references/hreflang-validation.md` — before validating the annotation sets | Validate per market pair over parsed annotation sets; test any metric-inferred coverage surplus for redirects into the cluster before calling it a gap. |
+| 5 — Validate the hreflang layer | `references/hreflang-validation.md` — before validating the annotation sets | Validate per market pair over parsed annotation sets; test any metric-inferred coverage surplus for redirects into the cluster before calling it a gap; check each set is readable (one channel, head intact, rendered) and respected (search-side evidence). |
 
 Content or traffic analysis across many market or language versions —
 presence claims, "All URLs" and segment-scoped exports, the
@@ -80,6 +80,11 @@ validation, per-locale URL normalisation — is not a phase. **Load
 `references/multi-market-analysis.md` when analysing content or traffic
 across many market versions, running a keep / rework / remove triage,
 validating counts across two tools, or normalising URLs in bulk.**
+
+Advice on what an hreflang set should be — values, x-default, which pages
+carry it, untranslated pages, canonical alignment, delivery channel, root
+redirects — is not a phase either. **Load `references/annotation-design.md`
+before advising on any of it**, so the advice and the audit share one spec.
 
 ## Reporting
 
@@ -122,6 +127,13 @@ validating counts across two tools, or normalising URLs in bulk.**
 - Reporting an id-level metric surplus over the hreflang cluster as
   unlinked alternates without first testing the surplus URLs for
   redirects into the cluster.
+- Reporting a missing x-default as a defect, or advising x-default in
+  place of a version's own value.
+- Annotating a non-canonical URL, pointing at one, or accepting a
+  canonical that crosses versions.
+- Pointing an untranslated page's set at another version's home page.
+- Reporting "no return tags" as a markup defect before checking the
+  alternate's index status and canonical.
 
 ## Pre-flight checklist — run before delivering any finding
 
@@ -154,6 +166,9 @@ validating counts across two tools, or normalising URLs in bulk.**
 9. For any coverage gap inferred from an id-level metric surplus, was
    every surplus URL tested for a redirect into the hreflang cluster
    before being reported as an unlinked alternate?
+10. Was `references/annotation-design.md` loaded before any expected set
+    or advice was written, and does every pair carry its readable and
+    respected result — or say it was not checked?
 
 ## Feedback on this skill
 

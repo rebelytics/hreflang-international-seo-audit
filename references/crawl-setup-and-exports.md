@@ -16,7 +16,8 @@ anti-patterns, pre-flight checklist and the phase map) applies alongside this fi
 
 Enumerate every domain/locale from an authoritative source (the client's
 launch plan, existing hreflang sets, sitemap indexes) and record what
-"correct" means per market before crawling.
+"correct" means per market before crawling — the expected hreflang set
+per the design rules the core's Phase 2 row has you load.
 
 **What the expected alternate is.** Shared rule — see
 `redirect-verification/SKILL.md` § Shared verification rules (expected

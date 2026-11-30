@@ -6,8 +6,9 @@
 # one with 8 or fewer is trimmed, or its ceiling raised with a reason.
 # A ceiling more than 3 lines above its file's count is lowered to the count.
 # The core's ceiling is metadata.core_max_lines in SKILL.md.
-crawl-setup-and-exports.md 66
-hreflang-validation.md 64
+crawl-setup-and-exports.md 67
+hreflang-validation.md 100 the readable-and-respected sub-check and the refined x-default and canonical checks
 switcher.md 63
+annotation-design.md 106
 multi-market-analysis.md 226
-# core 167: the pointer to the multi-market analysis reference
+# core 182: the pointer to the multi-market analysis reference; the annotation-design pointer, four anti-patterns and pre-flight item 10
