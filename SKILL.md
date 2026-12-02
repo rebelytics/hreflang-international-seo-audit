@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/hreflang-international-seo-audit
-  version: "1.1.0"
+  version: "1.1.1"
   core_max_lines: "182"
 ---
 
@@ -63,7 +63,7 @@ moved there with its phase number unchanged so the cross-references in this
 file and in the references resolve. **Load the file named before starting
 its phase** — the one-line rule beside each pointer binds even before the
 load, but the method, the observed failure cases and the tool mechanics are
-only in the file.
+only in the file (each file's line ceiling: `references/ceilings.txt`).
 
 | Phase | Reference — load when | Binding rule |
 |---|---|---|

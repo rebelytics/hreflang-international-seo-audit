@@ -16,6 +16,7 @@ When the user mentions an hreflang audit, hreflang reciprocity or return-link ch
 - `references/hreflang-validation.md` — validating per market pair over parsed annotation sets, checking that each set is readable (one delivery channel, head order, raw vs rendered) and respected (per-market search evidence), and testing a metric-inferred coverage surplus for redirects into the cluster before calling it a gap.
 - `references/annotation-design.md` — what the annotation set should be: the version map, language and region values, the ccTLD rule, when to use x-default, which URLs carry or receive annotations, untranslated pages, scope, and how each set is delivered.
 - `references/multi-market-analysis.md` — content or traffic analysis across many market versions: presence claims, segment-scoped exports, the traffic-aggregation basis, content triage by function, cross-tool count validation, per-locale URL normalisation.
+- `references/ceilings.txt` — line ceilings for the reference files, read by the skill validator.
 - `LICENSE` — CC BY 4.0.
 
 ## Install
